@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Présentation projet – HomeFlow</title>
+    <style>
+      :root {
+        --bg: #f3f4f6;
+        --bg-alt: #e5e7eb;
+        --card: #ffffff;
+        --accent: #0ea5e9;
+        --accent-strong: #0284c7;
+        --accent-warm: #f97316;
+        --text: #111827;
+        --muted: #6b7280;
+        --radius: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(56, 189, 248, 0.25), transparent 55%),
+          radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.18), #f9fafb);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        height: 100vh;
+        display: flex;
+      }
+
+      .deck {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+      }
+
+      header {
+        padding: 0.75rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(209, 213, 219, 0.9);
+        backdrop-filter: blur(10px);
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.9));
+      }
+
+      .brand {
+        font-size: 0.9rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .brand span {
+        margin-left: 0.5rem;
+        padding: 0.12rem 0.6rem;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        color: var(--accent);
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .controls button {
+        border-radius: 999px;
+        border: 1px solid rgba(209, 213, 219, 0.9);
+        background: #ffffff;
+        color: var(--text);
+        padding: 0.35rem 0.9rem;
+        font-size: 0.8rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        cursor: pointer;
+      }
+
+      .controls button[disabled] {
+        opacity: 0.4;
+        cursor: default;
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        padding: 1.5rem;
+      }
+
+      .slide {
+        width: 100%;
+        max-width: 960px;
+        border-radius: 24px;
+        border: 1px solid rgba(209, 213, 219, 0.9);
+        background:
+          radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), transparent 55%),
+          radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.14), var(--card));
+        box-shadow: 0 22px 60px rgba(15, 23, 42, 0.12);
+        padding: 1.8rem 2rem;
+        display: none;
+        flex-direction: column;
+        gap: 1rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .slide[data-active='true'] {
+        display: flex;
+      }
+
+      .slide h1,
+      .slide h2 {
+        margin: 0 0 0.4rem;
+      }
+
+      .slide h1 {
+        font-size: clamp(1.9rem, 3vw, 2.3rem);
+        letter-spacing: -0.04em;
+      }
+
+      .slide h2 {
+        font-size: 1.4rem;
+      }
+
+      .subtitle {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      ul {
+        margin: 0.3rem 0 0;
+        padding-left: 1.1rem;
+        font-size: 0.92rem;
+      }
+
+      li + li {
+        margin-top: 0.15rem;
+      }
+
+      .two-cols {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 1.5rem;
+        margin-top: 0.7rem;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.18rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        background: rgba(249, 250, 251, 0.96);
+        border: 1px solid rgba(209, 213, 219, 0.9);
+        color: var(--muted);
+      }
+
+      .badge-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: radial-gradient(circle at center, var(--accent), rgba(34, 211, 238, 0.2));
+      }
+
+      .tagline {
+        font-size: 1.05rem;
+        color: var(--muted);
+        max-width: 26rem;
+        line-height: 1.6;
+      }
+
+      .pill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.7rem;
+      }
+
+      .pill {
+        font-size: 0.78rem;
+        padding: 0.2rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid rgba(209, 213, 219, 0.9);
+        color: var(--muted);
+        background: #ffffff;
+      }
+
+      .cta-note {
+        font-size: 0.86rem;
+        color: var(--muted);
+        margin-top: 0.8rem;
+      }
+
+      .kpi-grid,
+      .structure-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+        margin-top: 0.7rem;
+      }
+
+      .card {
+        border-radius: 16px;
+        border: 1px solid rgba(209, 213, 219, 0.9);
+        background: #ffffff;
+        padding: 0.7rem 0.9rem;
+        font-size: 0.88rem;
+      }
+
+      .card-title {
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+      }
+
+      .small {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      footer {
+        padding: 0.5rem 1.5rem 0.9rem;
+        font-size: 0.78rem;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .progress-bar {
+        flex: 1;
+        margin: 0 1rem;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(209, 213, 219, 0.7);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+        transition: width 0.2s ease-out;
+      }
+
+      @media (max-width: 800px) {
+        main {
+          padding: 1rem;
+        }
+
+        .slide {
+          padding: 1.4rem 1.3rem;
+        }
+
+        .two-cols {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .kpi-grid,
+        .structure-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        header,
+        footer {
+          padding-inline: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="deck">
+      <header>
+        <div class="brand">HomePulse <span>HomeFlow</span></div>
+        <div class="controls">
+          <span id="slide-indicator">Slide 1 / 8</span>
+          <button id="prev-btn" disabled>&larr; Précédent</button>
+          <button id="next-btn">Suivant &rarr;</button>
+        </div>
+      </header>
+
+      <main>
+        <!-- Slide 1 -->
+        <section class="slide" data-index="0" data-active="true">
+          <span class="badge"><span class="badge-dot"></span> Présentation projet – TP SMO + SEO/SEA</span>
+          <h1>HomeFlow : solution domotique complète pour jeunes propriétaires</h1>
+          <p class="tagline">
+            HomeFlow, développée par HomePulse, centralise l’éclairage, le chauffage, les volets et la
+            sécurité dans une seule interface pour offrir plus de confort, plus de sécurité et moins de
+            consommation d’énergie.
+          </p>
+          <div class="card" style="margin-top:0.6rem;">
+            <div class="card-title">Pitch</div>
+            <p class="small">
+              HomePulse propose HomeFlow, une solution domotique complète pour piloter toute votre maison depuis
+              une seule interface : éclairage, chauffage, volets, sécurité et scénarios automatiques. En quelques
+              clics, vous créez une maison plus confortable, plus sûre et plus économe en énergie.
+            </p>
+          </div>
+          <div class="pill-list">
+            <span class="pill">🎯 Objectif : demandes de démo</span>
+            <span class="pill">🏡 Cible : jeunes propriétaires 25–35 ans</span>
+            <span class="pill">📢 Canaux : SMO + SEO + SEA</span>
+          </div>
+        </section>
+
+        <!-- Slide 2 -->
+        <section class="slide" data-index="1">
+          <h2>Persona & enjeux 👥</h2>
+          <p class="subtitle">Léa & Thomas, jeunes propriétaires connectés</p>
+          <div class="two-cols">
+            <div>
+              <div class="card">
+                <div class="card-title">👤 Profil</div>
+                <ul>
+                  <li>Couple 27–30 ans, première maison en périphérie de grande ville.</li>
+                  <li>Revenus combinés confortables, sensibles au confort et au design.</li>
+                </ul>
+              </div>
+              <div class="card" style="margin-top:0.6rem;">
+                <div class="card-title">🎯 Objectifs</div>
+                <ul>
+                  <li>Automatiser les routines (matin, soir, week-ends, vacances).</li>
+                  <li>Renforcer la sécurité de la maison (alertes, simulation de présence).</li>
+                  <li>Suivre et réduire la consommation d’énergie.</li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="card">
+                <div class="card-title">⚠️ Freins & leviers</div>
+                <ul>
+                  <li>Peur de la complexité technique et des travaux lourds.</li>
+                  <li>Incertitude sur le ROI de la domotique.</li>
+                  <li>Questions autour de la sécurité des données.</li>
+                </ul>
+              </div>
+              <p class="cta-note">
+                La stratégie de communication insiste sur la <strong>simplicité d’usage</strong>, le
+                <strong>caractère tout-en-un</strong> et les <strong>bénéfices concrets</strong> au
+                quotidien.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 3 -->
+        <section class="slide" data-index="2">
+          <h2>Mix plateformes & stratégie SMO 📱</h2>
+          <p class="subtitle">Où et comment toucher le persona</p>
+          <div class="two-cols">
+            <div class="card">
+              <div class="card-title">📌 Plateformes clés</div>
+              <ul>
+                <li><strong>Instagram</strong> : déco, lifestyle, avant/après domotique.</li>
+                <li><strong>TikTok</strong> : routines courtes, “home hacks”, scénarios domotiques.</li>
+                <li><strong>YouTube</strong> : démonstrations détaillées, tutos d’installation.</li>
+                <li><strong>Facebook</strong> : groupes de propriétaires, habitat, rénovation.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-title">📆 Fréquence, horaires & KPI</div>
+              <ul>
+                <li>
+                  Instagram : 4 posts/sem + stories, créneaux 18h–21h (semaine) et 10h–12h (week-end). KPI :
+                  portée, engagement, clics vers la landing.
+                </li>
+                <li>
+                  TikTok : 5 vidéos/sem, créneaux 19h–22h (semaine) et 11h–13h (week-end). KPI : vues,
+                  complétion, clics bio.
+                </li>
+                <li>
+                  YouTube : 1 vidéo/sem (dimanche 11h). KPI : temps de visionnage, CTR, clics description vers
+                  la landing.
+                </li>
+                <li>
+                  Facebook : 3 posts/sem sur créneaux 12h–14h et 18h–20h. KPI : engagement, trafic qualifié vers
+                  le site.
+                </li>
+              </ul>
+              <p class="small">
+                Les performances globales sont consolidées dans Google Analytics 4 (sessions social, conversions,
+                temps passé sur la landing).
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 4 -->
+        <section class="slide" data-index="3">
+          <h2>Landing page HomeFlow 🖥️</h2>
+          <p class="subtitle">Une One-Page orientée conversion</p>
+          <div class="structure-grid">
+            <div class="card">
+              <div class="card-title">🧩 Structure HTML5</div>
+              <ul>
+                <li><strong>&lt;header&gt;</strong> : logo HomePulse + menu ancré.</li>
+                <li><strong>Hero</strong> : promesse “Pilotez toute votre maison…” + CTAs.</li>
+                <li><strong>Features</strong> : confort, sécurité, économies.</li>
+                <li><strong>Media</strong> : vidéo démo + captures interface / maison.</li>
+                <li><strong>Social wall</strong> : posts simulés X, Instagram, TikTok.</li>
+                <li><strong>Footer</strong> : réseaux sociaux + mentions légales.</li>
+              </ul>
+            </div>
+              <div class="card">
+                <div class="card-title">🎬 Rôle de la landing</div>
+              <ul>
+                <li>Traduire la promesse de l’annonce et des posts en preuves concrètes.</li>
+                <li>Montrer la simplicité d’usage via interface + scénarios.</li>
+                <li>Rassurer (témoignages simulés, mise en avant bénéfices).</li>
+                <li>Orienter vers une action claire : <strong>demander une démo</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 5 -->
+        <section class="slide" data-index="4">
+          <h2>SEO & SMO : balises et partage 🔍</h2>
+          <p class="subtitle">Maximiser la visibilité et le taux de clic</p>
+          <div class="kpi-grid">
+            <div class="card">
+              <div class="card-title">🧠 SEO on-page</div>
+              <ul>
+                <li>
+                  <strong>&lt;title&gt;</strong> optimisé : HomeFlow + “solution domotique maison connectée”.
+                </li>
+                <li>
+                  <strong>&lt;meta description&gt;</strong> centrée sur les bénéfices (confort, sécurité,
+                  économies).
+                </li>
+                <li>Contenu textuel riche en champs lexicaux domotique / smart home.</li>
+              </ul>
+            </div>
+              <div class="card">
+                <div class="card-title">📲 Open Graph & SMO</div>
+              <ul>
+                <li>
+                  Balises <strong>og:title</strong>, <strong>og:description</strong>, <strong>og:image</strong>
+                  configurées.
+                </li>
+                <li>Prévisualisation attractive lors du partage social (visuel + promesse claire).</li>
+                <li>Meilleur taux de clic depuis les posts et les annonces.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 6 -->
+        <section class="slide" data-index="5">
+          <h2>Stratégie de contenu & posts 📣</h2>
+          <p class="subtitle">3 formats pour lancer HomeFlow sur les réseaux</p>
+          <div class="two-cols">
+            <div class="card">
+              <div class="card-title">Instagram – Carrousel avant / après</div>
+              <ul>
+                <li>Carrousel 3 slides : salon “avant” / salon “après” / interface HomeFlow.</li>
+                <li>
+                  Légende centrée sur le confort et la consommation maîtrisée, avec question finale “Quel serait
+                  votre premier scénario domotique ?”.
+                </li>
+                <li>Objectif : générer de l’engagement et des visites vers la landing.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-title">TikTok & YouTube – Routines & démo</div>
+              <ul>
+                <li>
+                  TikTok : vidéo courte “Sans / Avec HomeFlow” sur la routine du matin (volets, lumière,
+                  chauffage).
+                </li>
+                <li>
+                  YouTube : vidéo 6–8 min de démonstration complète (scénarios matin/soir/vacances, pilotage
+                  app, suivi conso).
+                </li>
+                <li>
+                  Objectifs : pédagogie, preuve d’usage réel et redirection qualifiée vers la landing pour prise
+                  de contact ou précommande.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 7 -->
+        <section class="slide" data-index="6">
+          <h2>Stratégie SEA Google Ads 💰</h2>
+          <p class="subtitle">Cibler les intentions fortes autour de la domotique</p>
+          <div class="two-cols">
+            <div class="card">
+              <div class="card-title">🔎 Mots-clés longue traine</div>
+              <ul>
+                <li>solution domotique maison complète</li>
+                <li>installer domotique chez soi</li>
+                <li>système maison connectée tout en un</li>
+                <li>pilotage chauffage à distance</li>
+                <li>sécuriser sa maison avec domotique</li>
+              </ul>
+            </div>
+              <div class="card">
+                <div class="card-title">✏️ Annonce textuelle</div>
+              <ul>
+                <li>
+                  Titres courts : “Domotique simple pour maison”, “HomeFlow, maison connectée”, “Pilotez
+                  volets, lumière, chauffage”.
+                </li>
+                <li>
+                  Descriptions : focus sur confort, sécurité, économies + CTA “Demandez votre démo /
+                  Testez maintenant”.
+                </li>
+              </ul>
+              <p class="small">
+                L’annonce reprend les mêmes promesses que la landing pour assurer la cohérence.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 8 -->
+        <section class="slide" data-index="7">
+          <h2>Quality Score & cohérence globale ✅</h2>
+          <p class="subtitle">Aligner requêtes, annonces et landing pour mieux convertir</p>
+          <div class="two-cols">
+            <div class="card">
+              <div class="card-title">🎯 Pertinence</div>
+              <ul>
+                <li>
+                  Les mots-clés, les titres d’annonces et les textes de la landing utilisent le même vocabulaire
+                  (domotique, maison connectée, contrôle à distance, sécurité).
+                </li>
+                <li>
+                  Le contenu de la page répond directement aux intentions de recherche (installation, pilotage,
+                  économies).
+                </li>
+              </ul>
+            </div>
+              <div class="card">
+                <div class="card-title">✨ Expérience utilisateur</div>
+              <ul>
+                <li>Page claire, rapide, responsive, CTA visibles dans le hero et la navigation.</li>
+                <li>Parcours fluide : annonce → preuve (features, démo) → action (demander une démo).</li>
+                <li>
+                  Mécanismes de preuve sociale (social wall) pour rassurer et lever les derniers freins à
+                  l’achat.
+                </li>
+              </ul>
+              <p class="small">
+                Résultat attendu : meilleur Quality Score, CPC optimisé et trafic plus qualifié pour HomeFlow.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span class="small">TP SMO (+ SEO/SEA) – HomePulse / HomeFlow</span>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="small" id="slide-label">Contexte & positionnement</span>
+      </footer>
+    </div>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const indicator = document.getElementById('slide-indicator');
+      const progressFill = document.getElementById('progress-fill');
+      const slideLabel = document.getElementById('slide-label');
+
+      const labels = [
+        'Contexte & positionnement',
+        'Persona & enjeux',
+        'Stratégie SMO & plateformes',
+        'Landing page HomeFlow',
+        'SEO & SMO',
+        'Stratégie de contenu',
+        'SEA Google Ads',
+        'Quality Score & cohérence',
+      ];
+
+      let currentIndex = 0;
+
+      function updateView() {
+        slides.forEach((slide, index) => {
+          slide.dataset.active = index === currentIndex;
+        });
+
+        indicator.textContent = `Slide ${currentIndex + 1} / ${slides.length}`;
+        slideLabel.textContent = labels[currentIndex] || '';
+
+        const ratio = (currentIndex + 1) / slides.length;
+        progressFill.style.width = `${ratio * 100}%`;
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === slides.length - 1;
+      }
+
+      prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex -= 1;
+          updateView();
+        }
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (currentIndex < slides.length - 1) {
+          currentIndex += 1;
+          updateView();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') {
+          nextBtn.click();
+        } else if (event.key === 'ArrowLeft') {
+          prevBtn.click();
+        }
+      });
+
+      updateView();
+    </script>
+  </body>
+</html>
+
